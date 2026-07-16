@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FFFFFF;
+  --surface: #FAFAFA;
+  --foreground: #111111;
+  --nav-bg: rgba(255, 255, 255, 0.8);
+  --nav-text: #111111;
+}
+
+.dark {
+  --background: #0A0A0A;
+  --surface: #141414;
+  --foreground: #FAFAFA;
+  --nav-bg: rgba(26, 26, 26, 0.95);
+  --nav-text: #FFFFFF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    @apply font-sans antialiased transition-colors duration-500;
+  }
+
+  /* Smooth transitions for all themeable elements */
+  section, div, nav, main {
+    @apply transition-colors duration-500;
+  }
+
+  ::selection {
+    @apply bg-accent text-white;
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
